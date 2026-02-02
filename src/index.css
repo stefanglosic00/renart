@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@300;400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[#FCFAF7] antialiased;
+}
+
+/* Custom animation for slow zoom effect in hero */
+@keyframes slow-zoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 20s infinite alternate ease-in-out;
+}
+
+/* Scrollbar hide utility for horizontal carousels */
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Enhanced text shadow for maximum visibility */
+  .text-shadow-multi {
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.9), -1px -1px 4px rgba(0,0,0,0.7), 1px 1px 2px rgba(255,255,255,0.3);
+  }
+
+  /* Enhanced text stroke for better visibility */
+  .text-stroke {
+    -webkit-text-stroke: 2px rgba(0,0,0,0.6);
+  }
+
+  /* Combined enhanced layered text for maximum visibility */
+  .text-layered {
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.9), -1px -1px 4px rgba(0,0,0,0.7), 1px 1px 2px rgba(255,255,255,0.3);
+    -webkit-text-stroke: 2px rgba(0,0,0,0.6);
+  }
+
+  /* Prevent iOS from forcing fullscreen video */
+  video {
+    -webkit-media-controls: none;
+    media-controls: none;
+  }
+
+  video::-webkit-media-controls {
+    display: none !important;
+  }
+
+  video::-webkit-media-controls-enclosure {
+    display: none !important;
+  }
+
+  /* Ensure video stays inline on iOS */
+  .hero-video {
+    webkit-playsinline: playsinline;
+    playsinline: playsinline;
+  }
+}
